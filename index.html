@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mega Sic Bo Signal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+min-height:100vh;
+background:
+radial-gradient(circle at top,#14345f 0%,#08111f 35%,#000000 100%);
+display:flex;
+justify-content:center;
+align-items:flex-start;
+color:white;
+position:relative;
+padding:20px 10px;
+overflow-y:auto;
+overflow-x:hidden;
+-webkit-overflow-scrolling:touch;
+}
+
+/* Animated Background */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#00aeff22 1px,transparent 1px);
+background-size:40px 40px;
+animation:bgMove 18s linear infinite;
+opacity:.4;
+z-index:-2;
+}
+
+@keyframes bgMove{
+0%{transform:translate(0,0);}
+100%{transform:translate(-120px,-120px);}
+}
+
+/* Floating Chips */
+
+.chip{
+position:fixed;
+width:60px;
+height:60px;
+border-radius:50%;
+border:4px solid #00c3ff;
+box-shadow:0 0 20px #00c3ff;
+animation:float 6s infinite ease-in-out;
+opacity:.25;
+z-index:-1;
+}
+
+.chip:nth-child(1){
+top:8%;
+left:10%;
+}
+
+.chip:nth-child(2){
+bottom:10%;
+right:8%;
+animation-delay:2s;
+}
+
+.chip:nth-child(3){
+top:40%;
+right:15%;
+animation-delay:4s;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0) rotate(0deg);
+}
+50%{
+transform:translateY(-30px) rotate(180deg);
+}
+}
+
+/* Main Container */
+
+.container{
+position:relative;
+width:95%;
+max-width:420px;
+padding:25px;
+border-radius:30px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.15);
+box-shadow:
+0 0 30px #00aaff55,
+0 0 60px #0044ff33;
+text-align:center;
+overflow:hidden;
+margin:20px 0;
+}
+
+/* Animated Border */
+
+.container::before{
+content:"";
+position:absolute;
+width:180%;
+height:180%;
+background:conic-gradient(
+from 0deg,
+transparent,
+#00aeff,
+transparent,
+#ffd000,
+transparent
+);
+animation:rotate 6s linear infinite;
+top:-40%;
+left:-40%;
+z-index:-2;
+}
+
+.container::after{
+content:"";
+position:absolute;
+inset:4px;
+background:#08111f;
+border-radius:28px;
+z-index:-1;
+}
+
+@keyframes rotate{
+100%{
+transform:rotate(360deg);
+}
+}
+
+/* Promo Banner */
+
+.promo-banner{
+margin-bottom:18px;
+padding:16px;
+border-radius:18px;
+background:linear-gradient(135deg,#ffd000,#ff9d00);
+box-shadow:0 0 25px #ffd000;
+position:relative;
+z-index:5;
+}
+
+.promo-text{
+font-size:12px;
+font-weight:700;
+line-height:1.6;
+color:#000;
+margin-bottom:10px;
+word-break:break-word;
+}
+
+.promo-code{
+display:inline-block;
+padding:10px 18px;
+border-radius:12px;
+background:#000;
+color:#ffd000;
+font-size:22px;
+font-weight:900;
+letter-spacing:3px;
+text-shadow:0 0 10px #ffd000;
+user-select:all;
+cursor:text;
+}
+
+/* Dice */
+
+.dice-container{
+display:flex;
+justify-content:center;
+gap:14px;
+margin-bottom:20px;
+}
+
+.dice{
+width:65px;
+height:65px;
+background:linear-gradient(145deg,#ff1f1f,#920000);
+border-radius:16px;
+position:relative;
+box-shadow:
+0 0 25px #ff0000,
+inset 0 0 10px rgba(255,255,255,0.2);
+transition:0.3s;
+}
+
+.dice.roll{
+animation:rollDice 1s linear;
+}
+
+@keyframes rollDice{
+0%{
+transform:rotate(0deg) scale(1);
+}
+25%{
+transform:rotate(180deg) scale(1.15);
+}
+50%{
+transform:rotate(360deg) scale(0.9);
+}
+75%{
+transform:rotate(540deg) scale(1.15);
+}
+100%{
+transform:rotate(720deg) scale(1);
+}
+}
+
+.dot{
+width:11px;
+height:11px;
+background:white;
+border-radius:50%;
+position:absolute;
+box-shadow:0 0 8px white;
+}
+
+/* Title */
+
+.title{
+font-size:30px;
+font-weight:900;
+margin-bottom:20px;
+color:#00d0ff;
+text-shadow:
+0 0 10px #00d0ff,
+0 0 25px #00d0ff;
+}
+
+/* Live Users */
+
+.live{
+margin-bottom:20px;
+font-size:13px;
+color:#9ce7ff;
+}
+
+/* Signal Box */
+
+.signal-box{
+padding:35px 20px;
+border-radius:25px;
+margin-bottom:25px;
+transition:.4s;
+}
+
+.signal-box.big{
+background:linear-gradient(135deg,#ff003c,#7c001f);
+box-shadow:0 0 30px #ff003c;
+}
+
+.signal-box.small{
+background:linear-gradient(135deg,#00ff95,#007a4a);
+box-shadow:0 0 30px #00ff95;
+}
+
+.signal-label{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.signal{
+font-size:60px;
+font-weight:900;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+.confidence{
+margin-top:15px;
+font-size:18px;
+}
+
+.total{
+margin-top:10px;
+font-size:16px;
+color:#ffd000;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:18px;
+border:none;
+border-radius:18px;
+background:linear-gradient(90deg,#00b7ff,#004cff);
+color:white;
+font-size:20px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 25px #00aaff;
+}
+
+button:hover{
+transform:scale(1.03);
+box-shadow:0 0 40px #00c3ff;
+}
+
+/* History */
+
+.history{
+margin-top:25px;
+text-align:left;
+}
+
+.history h3{
+margin-bottom:12px;
+color:#ffd000;
+font-size:17px;
+}
+
+.history-list{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.history-item{
+padding:10px 14px;
+border-radius:12px;
+font-size:13px;
+font-weight:700;
+}
+
+.history-item.big{
+background:#ff003c;
+}
+
+.history-item.small{
+background:#00b96b;
+}
+
+/* Footer */
+
+.footer{
+margin-top:25px;
+font-size:12px;
+color:#7ea0b8;
+letter-spacing:2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="chip"></div>
+<div class="chip"></div>
+<div class="chip"></div>
+
+<div class="container">
+
+<!-- Promo Banner -->
+
+<div class="promo-banner">
+
+<div class="promo-text">
+ONLY FOR 1XBET ACCOUNTS REGISTERED WITH PROMO CODE
+</div>
+
+<div class="promo-code">
+LANKAVIP
+</div>
+
+</div>
+
+<!-- Dice -->
+
+<div class="dice-container">
+
+<div class="dice" id="dice1"></div>
+<div class="dice" id="dice2"></div>
+<div class="dice" id="dice3"></div>
+
+</div>
+
+<div class="title">
+MEGA SIC BO SIGNAL
+</div>
+
+<div class="live">
+🔴 LIVE USERS ONLINE : <span id="users">2487</span>
+</div>
+
+<div class="signal-box big" id="signalBox">
+
+<div class="signal-label">
+CURRENT SIGNAL
+</div>
+
+<div class="signal" id="signalText">
+BIG
+</div>
+
+<div class="confidence" id="confidence">
+Confidence : 38%
+</div>
+
+<div class="total" id="totalText">
+TOTAL : 12
+</div>
+
+</div>
+
+<button onclick="generateSignal()">
+NEXT SIGNAL
+</button>
+
+<div class="history">
+
+<h3>LAST SIGNALS</h3>
+
+<div class="history-list" id="historyList"></div>
+
+</div>
+
+<div class="footer">
+POWERED BY PRAGMATIC PLAY
+</div>
+
+</div>
+
+<script>
+
+let historySignals = [];
+let signalCount = 0;
+
+/* Dice Renderer */
+
+function renderDice(id, number){
+
+const dice = document.getElementById(id);
+
+dice.innerHTML = "";
+
+const positions = {
+
+1:[[27,27]],
+2:[[10,10],[44,44]],
+3:[[10,10],[27,27],[44,44]],
+4:[[10,10],[44,10],[10,44],[44,44]],
+5:[[10,10],[44,10],[27,27],[10,44],[44,44]],
+6:[[10,10],[44,10],[10,27],[44,27],[10,44],[44,44]]
+
+};
+
+positions[number].forEach(pos=>{
+
+const dot = document.createElement("div");
+
+dot.classList.add("dot");
+
+dot.style.left = pos[0] + "px";
+dot.style.top = pos[1] + "px";
+
+dice.appendChild(dot);
+
+});
+
+}
+
+/* Initial Dice */
+
+renderDice("dice1",3);
+renderDice("dice2",4);
+renderDice("dice3",5);
+
+/* Confidence Logic */
+
+function getConfidence(){
+
+signalCount++;
+
+if(signalCount % 10 === 0){
+
+return Math.floor(Math.random() * (95 - 89 + 1)) + 89;
+
+}
+
+return Math.floor(Math.random() * (43 - 34 + 1)) + 34;
+
+}
+
+/* Generate Signal */
+
+function generateSignal(){
+
+const signal = Math.random() > 0.5 ? "BIG" : "SMALL";
+
+let d1,d2,d3,total;
+
+if(signal === "BIG"){
+
+do{
+
+d1 = Math.floor(Math.random()*6)+1;
+d2 = Math.floor(Math.random()*6)+1;
+d3 = Math.floor(Math.random()*6)+1;
+
+total = d1+d2+d3;
+
+}while(total < 11);
+
+}else{
+
+do{
+
+d1 = Math.floor(Math.random()*6)+1;
+d2 = Math.floor(Math.random()*6)+1;
+d3 = Math.floor(Math.random()*6)+1;
+
+total = d1+d2+d3;
+
+}while(total > 10);
+
+}
+
+/* Dice Animation */
+
+const dice1 = document.getElementById("dice1");
+const dice2 = document.getElementById("dice2");
+const dice3 = document.getElementById("dice3");
+
+dice1.classList.add("roll");
+dice2.classList.add("roll");
+dice3.classList.add("roll");
+
+setTimeout(()=>{
+
+dice1.classList.remove("roll");
+dice2.classList.remove("roll");
+dice3.classList.remove("roll");
+
+/* Update Dice */
+
+renderDice("dice1",d1);
+renderDice("dice2",d2);
+renderDice("dice3",d3);
+
+/* Update Signal */
+
+document.getElementById("signalText").innerText = signal;
+
+/* Update Confidence */
+
+const confidence = getConfidence();
+
+document.getElementById("confidence").innerText =
+"Confidence : " + confidence + "%";
+
+/* Update Total */
+
+document.getElementById("totalText").innerText =
+"TOTAL : " + total;
+
+/* Update Signal Box */
+
+const signalBox = document.getElementById("signalBox");
+
+signalBox.className = "signal-box";
+
+if(signal === "BIG"){
+
+signalBox.classList.add("big");
+
+}else{
+
+signalBox.classList.add("small");
+
+}
+
+/* History */
+
+historySignals.unshift(signal);
+
+if(historySignals.length > 5){
+
+historySignals.pop();
+
+}
+
+updateHistory();
+
+},1000);
+
+}
+
+/* History Update */
+
+function updateHistory(){
+
+const historyList =
+document.getElementById("historyList");
+
+historyList.innerHTML = "";
+
+historySignals.forEach(item=>{
+
+const div=document.createElement("div");
+
+div.classList.add("history-item");
+
+if(item==="BIG"){
+
+div.classList.add("big");
+
+}else{
+
+div.classList.add("small");
+
+}
+
+div.innerText=item;
+
+historyList.appendChild(div);
+
+});
+
+}
+
+/* Fake Live Users */
+
+setInterval(()=>{
+
+document.getElementById("users").innerText =
+Math.floor(Math.random()*2000)+1500;
+
+},3000);
+
+</script>
+
+</body>
+</html>
